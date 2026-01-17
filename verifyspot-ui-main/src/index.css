@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Global base === */
+body {
+  @apply bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white;
+  margin: 0;
+}
+
+@layer base {
+  :root {
+    /* Forensics Hub Color Palette */
+    --background: 240 10% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Deep blue for trust and professionalism */
+    --primary: 214 84% 28%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 214 84% 35%;
+
+    /* Light tech blue */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 214 84% 28%;
+
+    /* Muted grays */
+    --muted: 215 15% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Cyan accent for tech elements */
+    --accent: 186 84% 88%;
+    --accent-foreground: 186 84% 25%;
+    --accent-strong: 186 84% 25%;
+
+    /* Warning orange for tamper detection */
+    --warning: 25 85% 55%;
+    --warning-foreground: 0 0% 98%;
+
+    /* Success green for authentic content */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+
+    /* Fake / destructive red */
+    --destructive: 343 84% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Explicit tokens for voting/detection clarity */
+    --real: 142 76% 36%;
+    --real-foreground: 142 76% 85%;
+    --fake: 343 84% 55%;
+    --fake-foreground: 343 84% 90%;
+
+    --border: 215 20% 90%;
+    --input: 215 20% 96%;
+    --ring: 214 84% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%), hsl(0, 0%, 100%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(187, 97%, 42%));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 6px -1px hsla(215, 93%, 52%, 0.1), 0 2px 4px -1px hsl(215 25% 15% / 0.06);
+    --shadow-hover: 0 10px 15px -3px hsl(215 25% 15% / 0.1), 0 4px 6px -2px hsl(215 25% 15% / 0.05);
+    --shadow-glow: 0 0 20px hsl(var(--primary-glow) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 28% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 28% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 28% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 214 84% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 214 84% 42%;
+
+    --secondary: 215 25% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 186 84% 15%;
+    --accent-foreground: 186 84% 88%;
+    --accent-strong: 186 84% 60%;
+
+    --warning: 25 85% 55%;
+    --warning-foreground: 0 0% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+
+    --destructive: 343 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Bright tokens for dark mode */
+    --real: 142 76% 45%;
+    --real-foreground: 142 76% 85%;
+    --fake: 343 80% 60%;
+    --fake-foreground: 343 84% 92%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 16%;
+    --ring: 214 84% 35%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* === Dark + Glass theme (opt-in) === */
+@layer utilities {
+  .glass-bg {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.45);
+    border-radius: 0.75rem;
+  }
+
+  .glass-bg-sm {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+    border-radius: 0.6rem;
+  }
+
+  .glass-hover:hover {
+    transform: translateY(-6px);
+    transition: transform .18s ease, box-shadow .18s ease;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  }
+
+  .glass-card-image {
+    border-radius: .625rem;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+}
+
+.app-dark {
+  --dark-bg: 218 10% 10%;
+  --dark-surface: 218 12% 14%;
+  --muted-light: 215 20% 78%;
+
+  background-color: hsl(var(--dark-bg));
+  color: hsl(0 0% 97%);
+}
+
+.app-dark .container {
+  color: hsl(0 0% 98%);
+}
+
+.app-dark .upload-glass {
+  background: rgba(255,255,255,0.04);
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+.app-dark .history-glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: .75rem;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.app-dark .history-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  color: hsl(0 0% 97%);
+}
+
+.app-dark .muted-on-dark {
+  color: rgba(255,255,255,0.72);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+}

@@ -1,0 +1,16 @@
+# Python virtual environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node modules (frontend)
+node_modules/
+
+# Large or build artifacts
+*.mp4
+*.zip
+*.pkl
+*.h5
+*.dll
+*.pyd
